@@ -1,0 +1,9 @@
+{% for m in msgs %}<div class="card row">
+<img src="{{ url_for('image', mid=m.id) }}" alt="stego image">
+<div class="grow"><strong>{% if mode == 'in' %}From: {{ m.sender }}{% else %}To: {{ m.receiver }}{% endif %}</strong>
+{% if m.encrypted %}<span class="badge">🔒 encrypted</span>{% endif %}
+{% if mode == 'in' and not m.is_read %}<span class="badge">new</span>{% endif %}
+<div class="muted">{{ m.created_at[:16].replace('T',' ') }} UTC</div></div>
+{% if mode == 'in' %}<a class="btn" href="{{ url_for('read', mid=m.id) }}">Open</a>{% endif %}
+<a class="btn" href="{{ url_for('image', mid=m.id, dl=1) }}">Download</a></div>
+{% else %}<div class="card muted">No messages yet.</div>{% endfor %}
