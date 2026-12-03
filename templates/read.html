@@ -2,6 +2,6 @@
 <div class="card"><h2>Message from {{ m.sender }}</h2>
 <img class="full" src="{{ url_for('image', mid=m.id) }}" alt="stego image">
 {% if text is not none %}<div class="msg">{{ text }}</div>
-{% elif m.encrypted %}<form method="post"><label>Secret key</label><input name="secret_key" type="password" required autofocus>
+{% else %}<form method="post"><label>Secret key (shared with you by the sender)</label><input name="secret_key" type="password" required autofocus>
 <button>Decrypt &amp; reveal</button></form>{% endif %}
 <p><a href="{{ url_for('inbox') }}">← Back to inbox</a></p></div>{% endblock %}
