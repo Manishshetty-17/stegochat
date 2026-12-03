@@ -55,6 +55,17 @@ def init_db():
 
 
 # ---------- auth ----------
+@app.before_request
+def check_session_user():
+    """Drop a login whose user no longer exists (e.g. after the database was reset)."""
+    uid = session.get("uid")
+    if uid is None:
+        return
+    row = db().execute("SELECT username FROM users WHERE id=?", (uid,)).fetchone()
+    if not row or row["username"] != session.get("username"):
+        session.clear()
+
+
 def login_required(f):
     @wraps(f)
     def wrapper(*a, **kw):
