@@ -4,6 +4,6 @@
 <label>Recipient</label><select name="to" required>{% for u in users %}<option>{{ u.username }}</option>{% endfor %}</select>
 <label>Cover image (PNG/JPG/BMP — output is saved as PNG)</label><input type="file" name="cover" accept="image/*" required>
 <label>Secret message</label><textarea name="message" rows="5" required></textarea>
-<label>Secret key (optional — encrypts the message; share it with the recipient separately)</label>
-<input name="secret_key" type="password" autocomplete="new-password">
+<label>Secret key (required — encrypts the message and picks which pixels hide it; share it with the recipient separately)</label>
+<input name="secret_key" type="password" autocomplete="new-password" required>
 <button>Hide &amp; Send</button></form></div>{% endblock %}
