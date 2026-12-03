@@ -3,16 +3,19 @@
 **Live demo:** https://stegochat-dazg.onrender.com
 (free hosting — the first load after a quiet spell can take 30–60 seconds while the server wakes up)
 
-Users register/log in, hide text messages inside images (LSB steganography, optional AES encryption
-via a shared secret key), send them to other users, and keep a message history.
+Users register/log in, hide text messages inside images (key-based LSB steganography with mandatory
+AES encryption via a shared secret key), send them to other users, and keep a message history.
 
 Mini project for *Secure Full Stack and Web Development* (CB3603-1), B.Tech CSE (Cyber Security),
 NMAM Institute of Technology, Nitte.
 
 ## Features
 - User authentication (hashed passwords, sessions)
-- LSB steganography on RGB pixels (lossless PNG output) with a magic header + length prefix
-- Optional secret key -> PBKDF2-HMAC-SHA256 (200k iterations) + Fernet (AES-128-CBC + HMAC) encryption
+- Every message is encrypted: the required secret key -> PBKDF2-HMAC-SHA256 (200k iterations, random salt)
+  -> Fernet (AES-128-CBC + HMAC)
+- Key-based LSB steganography: the ciphertext bits are scattered over pseudo-random colour channels chosen
+  by the key (lossless PNG output). There is no fixed header or marker, so without the key the image shows
+  no recognisable signature, and a wrong key reveals nothing about whether a message is present
 - Inbox (unread badge), Sent history, download stego image, standalone Decode page
 - Access control: only sender/receiver can view an image; only the receiver can read the message
 
@@ -38,4 +41,7 @@ database and uploaded images are reset whenever the service restarts or redeploy
 
 ## Notes / limitations
 - Stego images must stay PNG (JPEG compression destroys LSB data); avoid apps that recompress images.
-- Steganography hides the message; encryption protects it. Use a secret key for real confidentiality.
+- Steganography hides that a message exists; encryption protects what it says. StegoChat always does both.
+- Changes are limited to the least significant bit of at most half the colour channels, so they are invisible
+  to the eye; very long messages in small images are easier for statistical steganalysis to flag.
+- Share the secret key with the recipient over a separate channel; it is never stored by the app.
