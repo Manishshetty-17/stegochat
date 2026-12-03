@@ -129,6 +129,8 @@ def send():
             flash("Recipient not found.", "error")
         elif not text:
             flash("Message cannot be empty.", "error")
+        elif not key:
+            flash("A secret key is required: every message is encrypted.", "error")
         elif not f or not _ext_ok(f.filename):
             flash("Upload a PNG/JPG/BMP cover image.", "error")
         else:
@@ -138,7 +140,7 @@ def send():
                 with open(os.path.join(UPLOADS, name), "wb") as out:
                     out.write(png)
                 db().execute("INSERT INTO messages(sender_id,receiver_id,image_file,encrypted,created_at) VALUES(?,?,?,?,?)",
-                             (session["uid"], rcv["id"], name, 1 if key else 0, datetime.utcnow().isoformat()))
+                             (session["uid"], rcv["id"], name, 1, datetime.utcnow().isoformat()))
                 db().commit()
                 flash("Message hidden in image and sent!", "ok")
                 return redirect(url_for("history"))
@@ -185,7 +187,7 @@ def read(mid):
     if not m or m["receiver_id"] != session["uid"]:
         abort(404)
     text = None
-    if request.method == "POST" or not m["encrypted"]:
+    if request.method == "POST":
         try:
             with open(os.path.join(UPLOADS, m["image_file"]), "rb") as fh:
                 text = stego.decode(fh.read(), request.form.get("secret_key", ""))
