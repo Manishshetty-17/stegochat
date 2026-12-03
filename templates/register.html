@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h2>Create account</h2><form method="post">
+<label>Username</label><input name="username" required minlength="3" maxlength="30">
+<label>Password (min 8 characters)</label><input name="password" type="password" required minlength="8">
+<button>Register</button></form></div>{% endblock %}
