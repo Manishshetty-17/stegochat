@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StegoChat</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<nav><a class="brand" href="/">🖼️ StegoChat</a>
+{% if session.uid %}<a href="{{ url_for('inbox') }}">Inbox</a><a href="{{ url_for('send') }}">Send</a>
+<a href="{{ url_for('history') }}">Sent History</a><a href="{{ url_for('decode_page') }}">Decode</a>
+<span class="muted">{{ session.username }}</span><a href="{{ url_for('logout') }}">Logout</a>
+{% else %}<a href="{{ url_for('login') }}">Login</a><a href="{{ url_for('register') }}">Register</a>{% endif %}</nav>
+<main>{% with m = get_flashed_messages(with_categories=true) %}{% for c, t in m %}<div class="flash {{ c }}">{{ t }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}</main></body></html>
