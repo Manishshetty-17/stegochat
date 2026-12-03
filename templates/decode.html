@@ -2,6 +2,6 @@
 <div class="card"><h2>Decode an image</h2>
 <form method="post" enctype="multipart/form-data">
 <label>Stego image (PNG received from StegoChat)</label><input type="file" name="image" accept="image/png,image/bmp" required>
-<label>Secret key (if used)</label><input name="secret_key" type="password">
+<label>Secret key</label><input name="secret_key" type="password" required>
 <button>Reveal message</button></form>
 {% if text is not none %}<div class="msg">{{ text }}</div>{% endif %}</div>{% endblock %}
